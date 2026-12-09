@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Lamp | TEACHER.exe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo">TEACHER<span>.exe</span></div>
+        <button id="themeBtn" class="theme-btn">
+            ☀️ Змінити тему
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- ЛАМПА -->
+
+        <section class="lamp-section">
+
+            <div class="lamp-glow" id="lampGlow"></div>
+
+            <svg
+                id="lamp"
+                class="lamp-svg"
+                viewBox="0 0 300 400"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Анімована настільна лампа"
+            >
+                <defs>
+                    <linearGradient id="lightBeam"
+                        x1="0" y1="0" x2="0.8" y2="1">
+                        <stop offset="0%"
+                            stop-color="#ffb8e2"
+                            stop-opacity=".45"/>
+                        <stop offset="100%"
+                            stop-color="#ffb8e2"
+                            stop-opacity="0"/>
+                    </linearGradient>
+
+                    <linearGradient id="metal"
+                        x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#3d3d50"/>
+                        <stop offset="45%" stop-color="#d0c5d0"/>
+                        <stop offset="100%" stop-color="#48485b"/>
+                    </linearGradient>
+
+                    <linearGradient id="shade"
+                        x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#414154"/>
+                        <stop offset="100%" stop-color="#11111c"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Світловий промінь -->
+
+                <path
+                    class="beam"
+                    d="M 145 145 L 290 300 L 65 300 Z"
+                    fill="url(#lightBeam)"
+                />
+
+                <!-- Основа лампи -->
+
+                <ellipse
+                    cx="150" cy="354"
+                    rx="85" ry="15"
+                    fill="#05050b"
+                    opacity=".5"
+                />
+
+                <ellipse
+                    cx="150" cy="345"
+                    rx="75" ry="13"
+                    fill="url(#metal)"
+                />
+
+                <ellipse
+                    cx="150" cy="341"
+                    rx="63" ry="7"
+                    fill="#191925"
+                />
+
+                <!-- Нижнее плечо -->
+
+                <path
+                    d="M 175 335 L 132 232"
+                    stroke="#080811"
+                    stroke-width="19"
+                    stroke-linecap="round"
+                />
+
+                <path
+                    d="M 175 335 L 132 232"
+                    stroke="url(#metal)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                />
+
+                <!-- Верхнее плечо -->
+
+                <path
+                    d="M 132 232 L 170 116"
+                    stroke="#080811"
+                    stroke-width="19"
+                    stroke-linecap="round"
+                />
+
+                <path
+                    d="M 132 232 L 170 116"
+                    stroke="url(#metal)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                />
+
+                <!-- Шарниры -->
+
+                <circle cx="132" cy="232" r="15" fill="#11111c"/>
+                <circle cx="132" cy="232" r="10" fill="#d5b56b"/>
+                <circle cx="132" cy="232" r="5" fill="#555064"/>
+
+                <circle cx="175" cy="335" r="12" fill="#11111c"/>
+                <circle cx="175" cy="335" r="8" fill="#d5b56b"/>
+                <circle cx="175" cy="335" r="4" fill="#555064"/>
+
+                <!-- Абажур -->
+
+                <path
+                    d="M 105 75
+                       Q 110 35 150 35
+                       Q 190 35 195 75
+                       L 224 125
+                       Q 150 150 76 125
+                       Z"
+                    fill="url(#shade)"
+                    stroke="#57576d"
+                    stroke-width="2"
+                />
+
+                <!-- Верхняя часть абажура -->
+
+                <ellipse
+                    cx="150" cy="75"
+                    rx="45" ry="12"
+                    fill="#242434"
+                />
+
+                <!-- Внутренняя поверхность -->
+
+                <path
+                    class="bulb"
+                    d="M 76 125 Q 150 150 224 125"
+                    fill="none"
+                    stroke="#ff9fd2"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                />
+
+                <path
+                    class="bulb-light"
+                    d="M 76 125 Q 150 150 224 125"
+                    fill="none"
+                    stroke="#fff3d0"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                />
+
+                <!-- Блик на абажуре -->
+
+                <path
+                    d="M 108 64 Q 115 45 137 43"
+                    fill="none"
+                    stroke="#8b8ba0"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    opacity=".5"
+                />
+
+            </svg>
+
+            <button id="lampBtn" class="lamp-btn">
+                💡 Увімкнути лампу
+            </button>
+
+            <p class="lamp-hint">
+                Натисни на лампу, щоб змінити освітлення
+            </p>
+
+        </section>
+
+        <!-- ФОРМА ВХОДА -->
+
+        <section class="login-card">
+
+            <div class="card-top">
+                <span class="dot pink"></span>
+                <span class="dot purple"></span>
+                <span class="dot blue"></span>
+            </div>
+
+            <div class="card-content">
+
+                <p class="welcome-label">WELCOME BACK</p>
+
+                <h1>Привіт!</h1>
+
+                <p class="subtitle">
+                    Увійди у свій цифровий простір
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="username">Твоє ім'я</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Введи своє ім'я"
+                    >
+
+                    <label for="password">Пароль</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Введи будь-який пароль"
+                    >
+
+                    <button type="submit" class="login-btn">
+                        Увійти в систему →
+                    </button>
+
+                </form>
+
+                <p id="message" class="message"></p>
+
+                <div class="divider">
+                    <span>АБО</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button type="button" class="social-btn">G</button>
+                    <button type="button" class="social-btn">⌘</button>
+                    <button type="button" class="social-btn">●</button>
+                </div>
+
+                <p class="footer-text">
+                    Навчайся. Створюй. Вдосконалюйся.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TEACHER.exe | Створено учнями</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

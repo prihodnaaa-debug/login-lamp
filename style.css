@@ -1,0 +1,402 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #10101c;
+    --card: #1a1a2a;
+    --text: #f5f3ff;
+    --muted: #9996b5;
+    --pink: #f24a9b;
+    --purple: #a78bfa;
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+}
+
+body.light {
+    --bg: #f2efff;
+    --card: #ffffff;
+    --text: #28213d;
+    --muted: #77718d;
+    --border: rgba(50, 30, 80, 0.12);
+}
+
+/* ШАПКА */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.theme-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    border-color: var(--pink);
+    transform: translateY(-2px);
+}
+
+/* ОСНОВНОЙ МАКЕТ */
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* ЛАМПА */
+
+.lamp-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+}
+
+.lamp-svg {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    cursor: pointer;
+    overflow: visible;
+    transition: transform 0.4s;
+}
+
+.lamp-svg:hover {
+    transform: rotate(-2deg);
+}
+
+/* Световой луч */
+
+.beam {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+body.lamp-on .beam {
+    opacity: 1;
+}
+
+/* Внутренняя часть абажура */
+
+.bulb {
+    transition: stroke 0.4s;
+}
+
+.bulb-light {
+    transition: stroke 0.4s;
+}
+
+body.lamp-on .bulb {
+    stroke: #ff8fc8;
+    filter: drop-shadow(0 0 12px #ff8fc8);
+}
+
+body.lamp-on .bulb-light {
+    stroke: #fff5d6;
+    filter: drop-shadow(0 0 8px #fff5d6);
+}
+
+/* Внешнее свечение */
+
+.lamp-glow {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    width: 350px;
+    height: 350px;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(255, 130, 195, 0.28),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+body.lamp-on .lamp-glow {
+    opacity: 1;
+}
+
+/* Кнопка лампы */
+
+.lamp-btn {
+    margin-top: 25px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--pink);
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lamp-btn:hover {
+    background: var(--pink);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.lamp-hint {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ФОРМА ВХОДА */
+
+.login-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    animation: appear 0.8s ease;
+}
+
+.card-top {
+    display: flex;
+    gap: 7px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.pink {
+    background: #f24a9b;
+}
+
+.purple {
+    background: #a78bfa;
+}
+
+.blue {
+    background: #5ac8fa;
+}
+
+.card-content {
+    padding: 35px;
+}
+
+.welcome-label {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(120, 120, 150, 0.08);
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(242, 74, 155, 0.12);
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #f24a9b, #c33dd0);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(242, 74, 155, 0.3);
+}
+
+/* Сообщения */
+
+.message {
+    min-height: 20px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--pink);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Социальные кнопки */
+
+.social-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    border-color: var(--pink);
+    background: rgba(242, 74, 155, 0.1);
+}
+
+.footer-text {
+    margin-top: 30px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* АНИМАЦИИ */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ */
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 20px auto;
+    }
+
+    .lamp-section {
+        min-height: 420px;
+    }
+
+    .lamp-svg {
+        width: 260px;
+    }
+
+    .top-bar {
+        padding: 20px;
+    }
+
+    .card-content {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
